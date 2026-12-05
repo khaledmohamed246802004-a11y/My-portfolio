@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membership | GYM FITNESS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/membership.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo"><b>G</b>GYM <span>FITNESS</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="membership.html" class="active">Membership</a
+          ><a href="trainers.html">Trainers</a><a href="contact.html">Contact</a
+          ><a href="account.html">Account</a
+          ><a href="membership.html" class="btn">JOIN NOW</a>
+        </nav>
+      </div>
+    </header>
+    <section
+      class="hero"
+      style="
+        background-image: url(https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1600&q=70);
+      "
+    >
+      <div class="container">
+        <h1>MEMBERSHIP <em>PLANS</em></h1>
+        <p>
+          Simple pricing, powerful benefits. Choose monthly or save with a
+          yearly plan.
+        </p>
+        <div class="btns"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="toggle-wrap">
+          <div class="toggle">
+            <button id="btnMonthly" class="active" type="button">
+              Monthly Membership</button
+            ><button id="btnYearly" type="button">Yearly Membership</button>
+          </div>
+          <span class="badge">Save with Yearly Plans</span>
+        </div>
+        <div class="grid g3">
+          <div class="card plan reveal">
+            <h3>BASIC</h3>
+            <div class="price">
+              <span id="price-basic">500</span> <small>EGP</small>
+            </div>
+            <p class="period" id="period-basic">per month</p>
+            <p>
+              A great choice for members who want access to essential gym
+              facilities and a regular workout routine, without additional
+              premium services.
+            </p>
+            <ul>
+              <li>✓ Standard Gym Access</li>
+              <li>✓ Regular Fitness Equipment</li>
+              <li>✓ Free Weights & Cardio</li>
+              <li>✓ Changing Room Access</li>
+              <li>✓ Basic Workout Environment</li>
+            </ul>
+            <button class="btn block join-btn" data-plan="basic">
+              Choose Basic
+            </button>
+          </div>
+          <div class="card plan featured reveal">
+            <span class="badge">MOST POPULAR</span>
+            <h3>PREMIUM</h3>
+            <div class="price">
+              <span id="price-premium">800</span> <small>EGP</small>
+            </div>
+            <p class="period" id="period-premium">per month</p>
+            <p>
+              Perfect for members who want more variety, additional facilities
+              and group fitness activities beyond the essentials.
+            </p>
+            <ul>
+              <li>✓ All Basic Benefits</li>
+              <li>✓ Full Gym Equipment Access</li>
+              <li>✓ Group Fitness Classes</li>
+              <li>✓ Locker Access</li>
+              <li>✓ Additional Training Facilities</li>
+              <li>✓ More Fitness Activities</li>
+            </ul>
+            <button class="btn block join-btn" data-plan="premium">
+              Choose Premium
+            </button>
+          </div>
+          <div class="card plan reveal">
+            <h3>ELITE</h3>
+            <div class="price">
+              <span id="price-elite">1300</span> <small>EGP</small>
+            </div>
+            <p class="period" id="period-elite">per month</p>
+            <p>
+              Our most complete membership for members seeking a premium fitness
+              experience and additional professional support.
+            </p>
+            <ul>
+              <li>✓ All Premium Benefits</li>
+              <li>✓ Personal Training Sessions</li>
+              <li>✓ Priority Services</li>
+              <li>✓ Exclusive Fitness Benefits</li>
+              <li>✓ Additional Training Support</li>
+              <li>✓ Strength Athletics Program</li>
+            </ul>
+            <button class="btn block join-btn" data-plan="elite">
+              Choose Elite
+            </button>
+          </div>
+        </div>
+        <div class="card strength-addon reveal">
+          <div class="grid g2">
+            <div>
+              <span class="eyebrow">Specialized Training</span>
+              <h2>STRENGTH <em>ATHLETICS</em></h2>
+              <p>
+                Take your strength beyond ordinary training. This specialized
+                program combines progressive training plans, professional
+                coaching, technique development and structured strength
+                sessions.
+              </p>
+              <ul>
+                <li>✓ Specialized Strength Athletics Training</li>
+                <li>✓ Dedicated Coach's Program</li>
+                <li>✓ Structured Strength Sessions</li>
+                <li>✓ Professional Training Guidance</li>
+              </ul>
+              <p class="note">
+                Included automatically with Elite. Available as a paid add-on
+                with Basic or Premium.
+              </p>
+            </div>
+            <div class="addon-prices">
+              <div><span>Monthly add-on</span><strong>400 EGP</strong></div>
+              <div><span>Yearly add-on</span><strong>4,000 EGP</strong></div>
+              <button id="viewCoach" class="btn outline block" type="button">
+                Meet the Strength Athletics Coach</button
+              ><a
+                href="trainers.html#:~:text=Strength%20Athletics%20Coach"
+                class="text-link"
+                >View coach profile →</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="card selection-panel">
+          <h3>Build Your Membership</h3>
+          <p>Select a plan and choose whether to include Strength Athletics.</p>
+          <div class="grid g3">
+            <div class="field">
+              <label for="selectPlan">Membership Package</label
+              ><select id="selectPlan">
+                <option value="basic">Basic</option>
+                <option value="premium">Premium</option>
+                <option value="elite">Elite</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selectDuration">Subscription Duration</label
+              ><select id="selectDuration">
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+            <div class="field addon-check">
+              <label
+                ><input type="checkbox" id="strengthAddon" /> Add Strength
+                Athletics</label
+              ><span id="addonMessage" class="note">Optional paid add-on.</span>
+            </div>
+          </div>
+          <div class="total-line">
+            <span>Total price</span><strong id="selectionTotal">500 EGP</strong>
+          </div>
+          <button class="btn" id="continueMembership" type="button">
+            Continue to Registration
+          </button>
+          <p class="note">
+            Example prices in EGP. This is a front-end demonstration; no payment
+            is processed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt hours-section">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">Opening Hours</span>
+          <h2>Access That Fits Your Schedule</h2>
+          <p>GYM FITNESS offers separate access schedules for men and women.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card reveal">
+            <div class="icon">◷</div>
+            <h3>Men's Gym</h3>
+            <p class="hours-value">24 HOURS · 7 DAYS A WEEK</p>
+            <p>Round-the-clock access, every day.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">◷</div>
+            <h3>Women's Gym</h3>
+            <p class="hours-value">6:00 AM – 12:00 AM</p>
+            <p>Daily access from early morning until midnight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="container reveal">
+        <h2>Not sure which plan?</h2>
+        <p>Talk to our team and we will help you choose.</p>
+        <a href="contact.html" class="btn">Contact Us</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="index.html" class="logo"><b>G</b>GYM <span>FITNESS</span></a>
+          <p style="margin-top: 12px; font-size: 0.88rem">
+            Premium training, expert coaches and a community that pushes you to
+            build your stronger self.
+          </p>
+        </div>
+        <div>
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <ul>
+            <li>[Gym address placeholder]</li>
+            <li>[+20 000 000 0000]</li>
+            <li>[info@example.com]</li>
+            <li>Men: 24/7</li>
+            <li>Women: 6 AM – 12 AM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>FOLLOW US</h4>
+          <div class="socials">
+            <a href="#">Facebook</a><a href="#">Instagram</a
+            ><a href="#">YouTube</a><a href="#">TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 GYM FITNESS. All rights reserved. Educational front-end project.
+      </div>
+    </footer>
+    <script src="js/membership.js"></script>
+  </body>
+</html>

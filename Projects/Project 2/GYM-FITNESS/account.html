@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account | GYM FITNESS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/account.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo"><b>G</b>GYM <span>FITNESS</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="membership.html">Membership</a
+          ><a href="trainers.html">Trainers</a><a href="contact.html">Contact</a
+          ><a href="account.html" class="active">Account</a
+          ><a href="membership.html" class="btn">JOIN NOW</a>
+        </nav>
+      </div>
+    </header>
+    <section
+      class="hero"
+      style="
+        background-image: url(https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1600&q=70);
+      "
+    >
+      <div class="container">
+        <h1>YOUR <em>ACCOUNT</em></h1>
+        <p>Log in or create an account to start your membership.</p>
+        <div class="btns"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="auth card">
+          <div class="tabs">
+            <button id="tabLogin" class="active">Login</button
+            ><button id="tabRegister">Create Account</button>
+          </div>
+          <form id="loginForm" class="panel show" novalidate>
+            <div class="success" id="loginSuccess"></div>
+            <div class="field">
+              <label for="loginEmail">Email Address</label
+              ><input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="example@email.com"
+                required
+                maxlength="60"
+                autocomplete="email"
+                title="Enter the email you registered with"
+              /><span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label
+              ><input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                required
+                maxlength="30"
+                autocomplete="current-password"
+                title="Enter your password"
+              /><span class="error"></span>
+            </div>
+            <button type="button" class="link-btn" id="toggleLoginPw">
+              Show / Hide Password
+            </button>
+            <div class="check">
+              <input type="checkbox" id="rememberMe" /><label for="rememberMe"
+                >Remember me</label
+              >
+            </div>
+            <br />
+            <button type="submit" class="btn block">Login</button>
+            <p class="switch">
+              New here? <a href="#" id="goRegister">Create Account</a>
+            </p>
+          </form>
+          <form id="registerForm" class="panel" novalidate>
+            <div class="success" id="registerSuccess"></div>
+            <div class="selected" id="selectedInfo"></div>
+            <div class="field">
+              <label for="regName">Full Name</label
+              ><input
+                type="text"
+                id="regName"
+                name="fullname"
+                placeholder="Enter your full name"
+                required
+                minlength="3"
+                maxlength="40"
+                pattern="[A-Za-z][A-Za-z '\-]{1,38}[A-Za-z]"
+                title="3-40 characters: letters, spaces, hyphens or apostrophes only (no numbers)"
+                autocomplete="name"
+              /><span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="regEmail">Email Address</label
+              ><input
+                type="email"
+                id="regEmail"
+                name="email"
+                placeholder="example@email.com"
+                required
+                maxlength="60"
+                title="Enter a valid email like example@email.com"
+                autocomplete="email"
+              /><span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="regPhone">Phone Number</label
+              ><input
+                type="tel"
+                id="regPhone"
+                name="phone"
+                placeholder="e.g. 01012345678"
+                required
+                maxlength="13"
+                pattern="(\+20|0)?1[0125][0-9]{8}"
+                title="Egyptian mobile number, e.g. 01012345678 or +201012345678"
+                autocomplete="tel"
+              /><span class="error"></span
+              ><span class="hint"
+                >Egyptian mobile: 01012345678 or +201012345678</span
+              >
+            </div>
+            <div class="field">
+              <label for="regPassword">Password</label
+              ><input
+                type="password"
+                id="regPassword"
+                name="password"
+                placeholder="Create a strong password"
+                required
+                minlength="8"
+                maxlength="30"
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,30}"
+                title="8-30 characters with at least one uppercase letter, one lowercase letter and one number"
+                autocomplete="new-password"
+              /><span class="error"></span>
+              <ul class="pw-rules" id="pwRules">
+                <li id="ruleLen">8 to 30 characters</li>
+                <li id="ruleUpper">One uppercase letter (A-Z)</li>
+                <li id="ruleLower">One lowercase letter (a-z)</li>
+                <li id="ruleNum">One number (0-9)</li>
+              </ul>
+            </div>
+            <div class="field">
+              <label for="regConfirm">Confirm Password</label
+              ><input
+                type="password"
+                id="regConfirm"
+                name="confirm"
+                placeholder="Confirm your password"
+                required
+                maxlength="30"
+                autocomplete="new-password"
+                title="Re-enter the same password"
+              /><span class="error"></span>
+            </div>
+            <button type="button" class="link-btn" id="toggleRegPw">
+              Show / Hide Passwords
+            </button>
+            <div class="field">
+              <label id="genderLabel">Gender</label>
+              <div
+                class="gender-options"
+                role="radiogroup"
+                aria-labelledby="genderLabel"
+              >
+                <label class="radio-card"
+                  ><input
+                    type="radio"
+                    name="gender"
+                    id="genderMale"
+                    value="male"
+                    required
+                  /><span>♂ Male</span></label
+                ><label class="radio-card"
+                  ><input
+                    type="radio"
+                    name="gender"
+                    id="genderFemale"
+                    value="female"
+                  /><span>♀ Female</span></label
+                >
+              </div>
+              <span class="error"></span>
+            </div>
+            <div class="selected" id="scheduleInfo"></div>
+            <div class="field">
+              <label for="regPlan">Membership Package</label
+              ><select id="regPlan" name="plan">
+                <option value="basic">Basic</option>
+                <option value="premium">Premium</option>
+                <option value="elite">Elite</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regDuration">Subscription Duration</label
+              ><select id="regDuration" name="duration">
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="check">
+                <input type="checkbox" id="regStrength" /><label
+                  for="regStrength"
+                  >Add Strength Athletics (specialized coaching)</label
+                >
+              </div>
+              <span class="hint" id="strengthNote"></span>
+            </div>
+            <div class="field">
+              <div class="check">
+                <input
+                  type="checkbox"
+                  id="regTerms"
+                  name="terms"
+                  required
+                /><label for="regTerms"
+                  >I accept the Terms and Conditions</label
+                >
+              </div>
+              <span class="error"></span>
+            </div>
+            <button type="submit" class="btn block">Create Account</button>
+            <p class="switch">
+              Already a member? <a href="#" id="goLogin">Login</a>
+            </p>
+          </form>
+          <p class="note">
+            Demo only: this is a front-end demonstration, not real
+            authentication. Passwords are never stored.
+          </p>
+          <p class="switch"><a href="index.html">← Back to Home</a></p>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="index.html" class="logo"><b>G</b>GYM <span>FITNESS</span></a>
+          <p style="margin-top: 12px; font-size: 0.88rem">
+            Premium training, expert coaches and a community that pushes you to
+            build your stronger self.
+          </p>
+        </div>
+        <div>
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <ul>
+            <li>[Gym address placeholder]</li>
+            <li>[+20 000 000 0000]</li>
+            <li>[info@example.com]</li>
+            <li>Men: 24/7</li>
+            <li>Women: 6 AM – 12 AM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>FOLLOW US</h4>
+          <div class="socials">
+            <a href="#">Facebook</a><a href="#">Instagram</a
+            ><a href="#">YouTube</a><a href="#">TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 GYM FITNESS. All rights reserved. Educational front-end project.
+      </div>
+    </footer>
+    <script src="js/account.js"></script>
+  </body>
+</html>
