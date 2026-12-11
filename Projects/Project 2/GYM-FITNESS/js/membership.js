@@ -1,10 +1,18 @@
-// ===== SHARED: mobile menu + scroll reveal =====
+// ============================================================
+// GYM FITNESS - membership.js
+// Code order follows membership.html: header first, then the
+// plans section from the billing toggle down to the builder.
+// ============================================================
+
+// ===== HEADER / NAVBAR: mobile menu =====
 var hamburger = document.getElementById("hamburger");
 var navLinks = document.getElementById("navLinks");
 hamburger.addEventListener("click", function () {   // open/close the menu
   hamburger.classList.toggle("open");
   navLinks.classList.toggle("open");
 });
+
+// ===== MAIN: fade sections in on scroll (.reveal) =====
 var revealItems = document.querySelectorAll(".reveal");
 function showOnScroll() {                            // fade items in when visible
   for (var i = 0; i < revealItems.length; i++) {
@@ -13,8 +21,10 @@ function showOnScroll() {                            // fade items in when visib
 }
 window.addEventListener("scroll", showOnScroll);
 window.addEventListener("load", showOnScroll);
-// ===== PAGE-SPECIFIC CODE =====
-// Prices are examples in EGP. Yearly plans include a discount.
+
+// ===== SECTION 1: membership plans =====
+
+// ---- Price data (EGP). Yearly plans include a discount. ----
 var prices = {
   basic: { monthly: 500, yearly: 5000 },
   premium: { monthly: 800, yearly: 8000 },
@@ -22,6 +32,8 @@ var prices = {
 };
 var addonPrices = { monthly: 400, yearly: 4000 };
 var currentDuration = "monthly";
+
+// ---- Billing toggle at the top of the section (#btnMonthly / #btnYearly) ----
 var btnMonthly = document.getElementById("btnMonthly");
 var btnYearly = document.getElementById("btnYearly");
 
@@ -43,6 +55,23 @@ function updatePrices(duration) {
 btnMonthly.addEventListener("click", function () { updatePrices("monthly"); });
 btnYearly.addEventListener("click", function () { updatePrices("yearly"); });
 
+// ---- Package cards: "Choose Basic / Premium / Elite" (.join-btn) ----
+// Each card selects that package in the membership builder.
+var packageButtons = document.querySelectorAll(".join-btn");
+for (var i = 0; i < packageButtons.length; i++) {
+  packageButtons[i].addEventListener("click", function () {
+    selectPlan.value = this.getAttribute("data-plan");
+    updateSelection();
+    document.querySelector(".selection-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+// ---- Strength Athletics add-on card (#viewCoach) ----
+document.getElementById("viewCoach").addEventListener("click", function () {
+  window.location.href = "trainers.html#:~:text=Strength%20Athletics%20Coach";   // opens the existing Strength Athletics Coach section
+});
+
+// ---- Membership builder at the bottom of the section (.selection-panel) ----
 var selectPlan = document.getElementById("selectPlan");
 var selectDuration = document.getElementById("selectDuration");
 var strengthAddon = document.getElementById("strengthAddon");
@@ -71,16 +100,7 @@ selectDuration.addEventListener("change", function () {
 });
 strengthAddon.addEventListener("change", updateSelection);
 
-// The package cards select that package in the membership builder.
-var packageButtons = document.querySelectorAll(".join-btn");
-for (var i = 0; i < packageButtons.length; i++) {
-  packageButtons[i].addEventListener("click", function () {
-    selectPlan.value = this.getAttribute("data-plan");
-    updateSelection();
-    document.querySelector(".selection-panel").scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-}
-
+// "Continue to Registration" saves the choice and opens the Account page
 document.getElementById("continueMembership").addEventListener("click", function () {
   var plan = selectPlan.value;
   var duration = selectDuration.value;
@@ -100,7 +120,8 @@ document.getElementById("continueMembership").addEventListener("click", function
   localStorage.setItem("gymMembership", JSON.stringify(choice));
   window.location.href = "account.html";
 });
-document.getElementById("viewCoach").addEventListener("click", function () {
-  window.location.href = "trainers.html#:~:text=Strength%20Athletics%20Coach";   // opens the existing Strength Athletics Coach section
-});
+
+// ---- Starting state: monthly prices ----
 updatePrices("monthly");
+
+// ===== SECTION 2: opening hours, CTA, footer - no script =====

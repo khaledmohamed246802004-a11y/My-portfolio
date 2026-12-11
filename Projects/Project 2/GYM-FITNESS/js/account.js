@@ -1,10 +1,18 @@
-// ===== SHARED: mobile menu + scroll reveal =====
+// ============================================================
+// GYM FITNESS - account.js
+// Code order follows account.html: header first, then the tabs,
+// then the Login panel and the Create Account panel field by field.
+// ============================================================
+
+// ===== HEADER / NAVBAR: mobile menu =====
 var hamburger = document.getElementById("hamburger");
 var navLinks = document.getElementById("navLinks");
 hamburger.addEventListener("click", function () {   // open/close the menu
   hamburger.classList.toggle("open");
   navLinks.classList.toggle("open");
 });
+
+// ===== MAIN: fade sections in on scroll (.reveal) =====
 var revealItems = document.querySelectorAll(".reveal");
 function showOnScroll() {                            // fade items in when visible
   for (var i = 0; i < revealItems.length; i++) {
@@ -13,7 +21,10 @@ function showOnScroll() {                            // fade items in when visib
 }
 window.addEventListener("scroll", showOnScroll);
 window.addEventListener("load", showOnScroll);
-// ===== PAGE-SPECIFIC CODE =====
+
+// ===== SECTION 1: the account card (.auth) =====
+
+// ---- Form helpers used by both panels ----
 function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 // Show an error under a field (or clear it when the message is empty)
 function setError(id, message) {
@@ -36,11 +47,8 @@ function emailError(value) {
   if (!isValidEmail(value)) return "Please enter a valid email like example@email.com.";
   return "";
 }
-// Same price table as the Membership page (EGP)
-var prices = { basic: {monthly: 500, yearly: 5000}, premium: {monthly: 800, yearly: 8000}, elite: {monthly: 1300, yearly: 13000} };
-var strengthPrice = {monthly: 300, yearly: 3000};
-var planLabels = { basic: "Basic", premium: "Premium", elite: "Elite" };
 
+// ---- Tabs at the top of the card (.tabs) ----
 var tabLogin = document.getElementById("tabLogin"), tabRegister = document.getElementById("tabRegister");
 var loginForm = document.getElementById("loginForm"), registerForm = document.getElementById("registerForm");
 
@@ -54,24 +62,103 @@ function showTab(name) {
 }
 tabLogin.addEventListener("click", function () { showTab("login"); });
 tabRegister.addEventListener("click", function () { showTab("register"); });
-document.getElementById("goRegister").addEventListener("click", function (e) { e.preventDefault(); showTab("register"); });
-document.getElementById("goLogin").addEventListener("click", function (e) { e.preventDefault(); showTab("login"); });
 
-// Show / hide password
+// ---- Login panel (#loginForm) ----
+
+// Show / hide password (shared by both panels)
 function togglePassword(ids) {
   for (var i = 0; i < ids.length; i++) {
     var box = document.getElementById(ids[i]);
     box.type = box.type === "password" ? "text" : "password";
   }
 }
+
+// Email + password fields, the Show/Hide button and the Remember me box
 document.getElementById("toggleLoginPw").addEventListener("click", function () { togglePassword(["loginPassword"]); });
+
+// Login validation (simulated login)
+loginForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var email = document.getElementById("loginEmail").value.trim();
+  var password = document.getElementById("loginPassword").value;
+  var ok = true;
+  ok = setError("loginEmail", emailError(email)) && ok;
+  ok = setError("loginPassword", password === "" ? "Password is required." : "") && ok;
+  if (!ok) return;
+  if (document.getElementById("rememberMe").checked) localStorage.setItem("gymRememberedEmail", email);
+  else localStorage.removeItem("gymRememberedEmail");
+  var box = document.getElementById("loginSuccess");
+  box.textContent = "Login successful (simulated demo). Welcome back!";
+  box.classList.add("show");
+});
+// Fill the login form with the remembered email, if there is one
+var rememberedEmail = localStorage.getItem("gymRememberedEmail");
+if (rememberedEmail) { document.getElementById("loginEmail").value = rememberedEmail; document.getElementById("rememberMe").checked = true; }
+
+// "Create Account" link at the bottom of the login panel
+document.getElementById("goRegister").addEventListener("click", function (e) { e.preventDefault(); showTab("register"); });
+
+// ---- Create Account panel (#registerForm) ----
+
+// Field: Full Name (validated on submit with nameError)
+// Field: Email (validated on submit with emailError)
+
+// Field: Phone Number
+var phonePattern = /^(?:\+20|0)?1[0125]\d{8}$/;
+
+// Field: Password, with the live rules checklist (#pwRules)
+function passwordError(pw) {
+  if (pw === "") return "Password is required.";
+  if (pw.length < 8) return "Password must be at least 8 characters.";
+  if (pw.length > 30) return "Password must be 30 characters or fewer.";
+  if (!/[A-Z]/.test(pw)) return "Password needs at least one uppercase letter.";
+  if (!/[a-z]/.test(pw)) return "Password needs at least one lowercase letter.";
+  if (!/[0-9]/.test(pw)) return "Password needs at least one number.";
+  return "";
+}
+document.getElementById("regPassword").addEventListener("input", function () {
+  var pw = this.value;
+  document.getElementById("ruleLen").classList.toggle("ok", pw.length >= 8 && pw.length <= 30);
+  document.getElementById("ruleUpper").classList.toggle("ok", /[A-Z]/.test(pw));
+  document.getElementById("ruleLower").classList.toggle("ok", /[a-z]/.test(pw));
+  document.getElementById("ruleNum").classList.toggle("ok", /[0-9]/.test(pw));
+});
+
+// Field: Confirm Password (compared in the submit handler)
+// Show / Hide Passwords button under the confirm field
 document.getElementById("toggleRegPw").addEventListener("click", function () { togglePassword(["regPassword", "regConfirm"]); });
 
-// ----- Membership summary (plan + duration + Strength Athletics add-on + total) -----
+// Field: Gender radios, which also fill the gym schedule box (#scheduleInfo)
+var scheduleInfo = document.getElementById("scheduleInfo");
+function getGender() {
+  var picked = document.querySelector('input[name="gender"]:checked');
+  return picked ? picked.value : "";
+}
+function scheduleText(gender) {
+  if (gender === "male") return "Men's gym access: 24 hours a day, 7 days a week (24/7).";
+  if (gender === "female") return "Women's gym access: 6:00 AM until 12:00 AM (midnight).";
+  return "";
+}
+var genderRadios = document.querySelectorAll('input[name="gender"]');
+for (var g = 0; g < genderRadios.length; g++) {
+  genderRadios[g].addEventListener("change", function () {
+    scheduleInfo.style.display = "block";
+    scheduleInfo.textContent = scheduleText(getGender());
+    setError("genderMale", "");
+  });
+}
+
+// Fields: Membership Package, Subscription Duration and the Strength Athletics box.
+// They feed the summary box (#selectedInfo) that sits at the top of this panel.
 var planSelect = document.getElementById("regPlan"), durationSelect = document.getElementById("regDuration");
 var strengthBox = document.getElementById("regStrength");
 var selectedInfo = document.getElementById("selectedInfo");
 var strengthWanted = false;      // what the user ticked (Elite shows it ticked but free)
+
+// Same price table as the Membership page (EGP)
+var prices = { basic: {monthly: 500, yearly: 5000}, premium: {monthly: 800, yearly: 8000}, elite: {monthly: 1300, yearly: 13000} };
+var strengthPrice = {monthly: 400, yearly: 4000};
+var planLabels = { basic: "Basic", premium: "Premium", elite: "Elite" };
 
 function getTotal() {
   var total = prices[planSelect.value][durationSelect.value];
@@ -92,6 +179,7 @@ function refreshSummary() {
   selectedInfo.style.display = "block";
   selectedInfo.innerHTML = "<strong>Your membership</strong><br>Package: " + planLabels[planSelect.value] + " (" + durationSelect.value + ")<br>Strength Athletics: " + strengthText() + "<br><strong>Total: " + getTotal().toLocaleString() + " EGP</strong>";
 }
+// A plan picked on the Membership page is waiting in localStorage
 var saved = localStorage.getItem("gymMembership");
 if (saved) {
   var choice = JSON.parse(saved);
@@ -105,64 +193,7 @@ durationSelect.addEventListener("change", refreshSummary);
 strengthBox.addEventListener("change", function () { strengthWanted = strengthBox.checked; refreshSummary(); });
 refreshSummary();
 
-// ----- Gender -> gym schedule -----
-var scheduleInfo = document.getElementById("scheduleInfo");
-function getGender() {
-  var picked = document.querySelector('input[name="gender"]:checked');
-  return picked ? picked.value : "";
-}
-function scheduleText(gender) {
-  if (gender === "male") return "Men's gym access: 24 hours a day, 7 days a week (24/7).";
-  if (gender === "female") return "Women's gym access: 6:00 AM until 12:00 AM (midnight).";
-  return "";
-}
-var genderRadios = document.querySelectorAll('input[name="gender"]');
-for (var g = 0; g < genderRadios.length; g++) {
-  genderRadios[g].addEventListener("change", function () {
-    scheduleInfo.style.display = "block";
-    scheduleInfo.textContent = scheduleText(getGender());
-    setError("genderMale", "");
-  });
-}
-
-// ----- Live password rules checklist -----
-function passwordError(pw) {
-  if (pw === "") return "Password is required.";
-  if (pw.length < 8) return "Password must be at least 8 characters.";
-  if (pw.length > 30) return "Password must be 30 characters or fewer.";
-  if (!/[A-Z]/.test(pw)) return "Password needs at least one uppercase letter.";
-  if (!/[a-z]/.test(pw)) return "Password needs at least one lowercase letter.";
-  if (!/[0-9]/.test(pw)) return "Password needs at least one number.";
-  return "";
-}
-document.getElementById("regPassword").addEventListener("input", function () {
-  var pw = this.value;
-  document.getElementById("ruleLen").classList.toggle("ok", pw.length >= 8 && pw.length <= 30);
-  document.getElementById("ruleUpper").classList.toggle("ok", /[A-Z]/.test(pw));
-  document.getElementById("ruleLower").classList.toggle("ok", /[a-z]/.test(pw));
-  document.getElementById("ruleNum").classList.toggle("ok", /[0-9]/.test(pw));
-});
-
-// ----- Login validation (simulated login) -----
-loginForm.addEventListener("submit", function (e) {
-  e.preventDefault();
-  var email = document.getElementById("loginEmail").value.trim();
-  var password = document.getElementById("loginPassword").value;
-  var ok = true;
-  ok = setError("loginEmail", emailError(email)) && ok;
-  ok = setError("loginPassword", password === "" ? "Password is required." : "") && ok;
-  if (!ok) return;
-  if (document.getElementById("rememberMe").checked) localStorage.setItem("gymRememberedEmail", email);
-  else localStorage.removeItem("gymRememberedEmail");
-  var box = document.getElementById("loginSuccess");
-  box.textContent = "Login successful (simulated demo). Welcome back!";
-  box.classList.add("show");
-});
-var rememberedEmail = localStorage.getItem("gymRememberedEmail");
-if (rememberedEmail) { document.getElementById("loginEmail").value = rememberedEmail; document.getElementById("rememberMe").checked = true; }
-
-// ----- Registration validation -----
-var phonePattern = /^(?:\+20|0)?1[0125]\d{8}$/;
+// Field: Terms and Conditions, then the Create Account button
 registerForm.addEventListener("submit", function (e) {
   e.preventDefault();
   var name = document.getElementById("regName").value.trim();
@@ -198,3 +229,8 @@ registerForm.addEventListener("submit", function (e) {
   refreshSummary();
   document.getElementById("registerSuccess").scrollIntoView();
 });
+
+// "Login" link at the bottom of the register panel
+document.getElementById("goLogin").addEventListener("click", function (e) { e.preventDefault(); showTab("login"); });
+
+// ===== SECTION 2: demo note, footer - no script =====

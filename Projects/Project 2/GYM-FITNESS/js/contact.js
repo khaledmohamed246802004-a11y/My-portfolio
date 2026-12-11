@@ -1,10 +1,18 @@
-// ===== SHARED: mobile menu + scroll reveal =====
+// ============================================================
+// GYM FITNESS - contact.js
+// Code order follows contact.html: header first, then the
+// "Send a Message" form field by field.
+// ============================================================
+
+// ===== HEADER / NAVBAR: mobile menu =====
 var hamburger = document.getElementById("hamburger");
 var navLinks = document.getElementById("navLinks");
 hamburger.addEventListener("click", function () {   // open/close the menu
   hamburger.classList.toggle("open");
   navLinks.classList.toggle("open");
 });
+
+// ===== MAIN: fade sections in on scroll (.reveal) =====
 var revealItems = document.querySelectorAll(".reveal");
 function showOnScroll() {                            // fade items in when visible
   for (var i = 0; i < revealItems.length; i++) {
@@ -13,7 +21,10 @@ function showOnScroll() {                            // fade items in when visib
 }
 window.addEventListener("scroll", showOnScroll);
 window.addEventListener("load", showOnScroll);
-// ===== PAGE-SPECIFIC CODE =====
+
+// ===== SECTION 1: "Send a Message" form =====
+
+// ---- Form helpers used by every field ----
 function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 // Show an error under a field (or clear it when the message is empty)
 function setError(id, message) {
@@ -22,7 +33,10 @@ function setError(id, message) {
   if (message) field.classList.add("invalid"); else field.classList.remove("invalid");
   return message === "";
 }
-// Full name: 3-40 chars, letters, spaces, hyphens and apostrophes only
+
+var contactForm = document.getElementById("contactForm");
+
+// ---- Field 1: Full name (3-40 chars, letters, spaces, hyphens, apostrophes) ----
 var namePattern = /^[A-Za-z][A-Za-z '\-]{1,38}[A-Za-z]$/;
 function nameError(value) {
   if (value === "") return "Full name is required.";
@@ -31,17 +45,21 @@ function nameError(value) {
   if (!namePattern.test(value)) return "Use letters, spaces, hyphens or apostrophes only (no numbers).";
   return "";
 }
+
+// ---- Field 2: Email ----
 function emailError(value) {
   if (value === "") return "Email is required.";
   if (!isValidEmail(value)) return "Please enter a valid email like example@email.com.";
   return "";
 }
-var contactForm = document.getElementById("contactForm");
+
+// ---- Field 4: Message, with its live character counter (#msgCount) ----
 var messageBox = document.getElementById("cMessage");
-// Live character counter for the message box
 messageBox.addEventListener("input", function () {
   document.getElementById("msgCount").textContent = messageBox.value.length + " / 500 characters";
 });
+
+// ---- Submit button: check every field, then show the success box ----
 contactForm.addEventListener("submit", function (e) {
   e.preventDefault();
   var name = document.getElementById("cName").value.trim();
@@ -51,6 +69,7 @@ contactForm.addEventListener("submit", function (e) {
   var ok = true;
   ok = setError("cName", nameError(name)) && ok;
   ok = setError("cEmail", emailError(email)) && ok;
+  // Field 3: Subject (3-60 characters)
   var subjectMsg = "";
   if (subject === "") subjectMsg = "Subject is required.";
   else if (subject.length < 3) subjectMsg = "Subject must be at least 3 characters.";
@@ -68,3 +87,5 @@ contactForm.addEventListener("submit", function (e) {
   contactForm.reset();
   document.getElementById("msgCount").textContent = "0 / 500 characters";
 });
+
+// ===== SECTION 2: gym information, opening hours, map - no script =====
