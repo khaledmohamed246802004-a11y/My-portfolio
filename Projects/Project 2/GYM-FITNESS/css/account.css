@@ -306,6 +306,7 @@ h1 {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: none;
@@ -557,8 +558,8 @@ input[type=checkbox] {
 
 .socials {
     display: flex;
+    flex-direction: column;
     gap: 12px;
-    flex-wrap: wrap;
 }
 
 .socials a {
